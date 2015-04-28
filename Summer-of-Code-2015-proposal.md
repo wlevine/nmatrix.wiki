@@ -38,9 +38,10 @@ Again, I've done a little work to investigate feasibility: see https://github.co
 I got everything building without ATLAS and reimplemented one function (sgetri) using LAPACKE instead of CLAPACK. I tested that it works using three standard packages from the Ubuntu repositories: liblapack3 (= the reference implementation), libatlas3, and libopenblas.
 
 The approach I'm currently taking is to copy a lot of code from LAPACKE into the nmatrix repository. Normally, I wouldn't think this is a good idea, but I think its okay here for several reasons:
-1) Compatible license. LAPACKE is under 3-clause BSD license.
-2) The code is stable. Not a lot of worry about continually having to update the code.
-3) LAPACKE is just a thin layer that provides an interface from C to the underlying LAPACK functions that are provided elsewhere. So it shouldn't be hard to build and there are no heavy-duty functions that need be highly optimized.
-4) Not copying the code would result in an additional dependency that wouldn't really have a benefit.
+
+1. Compatible license. LAPACKE is under 3-clause BSD license.
+2. The code is stable. Not a lot of worry about continually having to update the code.
+3. LAPACKE is just a thin layer that provides an interface from C to the underlying LAPACK functions that are provided elsewhere. So it shouldn't be hard to build and there are no heavy-duty functions that need be highly optimized.
+4.  Not copying the code would result in an additional dependency that wouldn't really have a benefit.
 
 I think replacing CLAPACK with LAPACKE should be fairly straightforward. Again I will need to update the documentation and I will need help testing on other platforms.

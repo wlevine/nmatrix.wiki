@@ -45,3 +45,49 @@ The approach I'm currently taking is to copy a lot of code from LAPACKE into the
 4.  Not copying the code would result in an additional dependency that wouldn't really have a benefit.
 
 I think replacing CLAPACK with LAPACKE should be fairly straightforward. Again I will need to update the documentation and I will need help testing on other platforms.
+
+### Testing and Travis-CI
+
+Travis-CI allows you to set up different build configurations and add them to the "build matrix" to be tested. Different configuration are specified by different environment variables (see http://docs.travis-ci.com/user/build-configuration/#The-Build-Matrix ). Also Travis runs on Ubuntu, so it should be possible to use the update-alternatives command to painlessly switch between different versions of LAPACK. So it should be possible to test a single gem with multiple, different external libraries. It would work something like:
+
+Replace env section of .travis.yml:
+
+```
+env:
+  - USE_ATLAS=1
+  - USE_OPENBLAS=1
+  - NO_EXTERNAL_LIB=1
+```
+
+Install all additional external dependencies in before_install section.
+
+Use script command to launch external script instead of launching tests directly:
+```
+script: ./travis.sh
+```
+
+Where travis.sh contains something like:
+
+```bash
+if [ -n "$USE_ATLAS" ]
+then
+  sudo update-alternatives --set liblapack.so.3 /usr/lib/atlas-base/atlas/liblapack.so.3
+  [set up other stuff if necessary]
+  bundle exec rake compile && bundle exec rake spec
+fi
+
+if [ -n "$USE_OPENBLAS" ]
+then
+  sudo update-alternatives --set liblapack.so.3 /usr/lib/openblas-base/liblapack.so.3
+  [...]
+  bundle exec rake compile && bundle exec rake spec
+fi
+
+[other cases]
+```
+
+If we need to test multiple gems providing the same functions, I think the strategy would be pretty
+much the same. Set up several configurations, each one building and
+testing a single gem. The one complication I can think of is that the
+spec will need to know exactly what file to require, whether it should
+require nmatrix-atlas or nmatrix-whatever. This could be specified by the tester, or we could test all available gems.

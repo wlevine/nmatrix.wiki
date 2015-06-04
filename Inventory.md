@@ -5,9 +5,10 @@ Tests?
 Uses?
 
 ### BLAS level 1 (scalar, vector and vector-vector operations)
-  * xROT: 
   * cblas_rotg: For Cartesian point (a,b): compute parameters of [Givens rotation](https://en.wikipedia.org/wiki/Givens_rotation) (though BLAS uses different sign convention: https://software.intel.com/en-us/node/520740). Internal implementation doesn't work for complex types (at least partially because it has a sqrt). CBLAS implementation (including complex) called if available. Need better spec for complex types. Exposed in NMatrix::BLAS#rotg.
-* , xASUM, xNRM2, IxAMAX, xSCAL
+  * cblas_rot: Given cos and sin of rotation angle, apply plane rotation to two vectors of length n representing n Cartesian points. Internal and external implementations. Spec. NMatrix::BLAS#rot
+  * cblas_asum: sum of absolute values of entries of a vector. Internal and external. Spec only for float64?!. NMatrix::BLAS#asum, NMatrix#asum.
+, xNRM2, IxAMAX, xSCAL
   * Level 2 (matrix-vector operations): xGEMV
   * Level 3 (matrix-matrix): xGEMM, xTRSM, xTRMM, xHERK, xSYRK
 * LAPACK ATLAS access:

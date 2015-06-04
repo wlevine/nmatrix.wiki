@@ -22,14 +22,16 @@ Uses?
   * cblas_herk: Performs a Hermitian rank-k update, whatever that means. Only for complex types. Again, used by lauum. No ruby use. No spec. External only.
   * cblas_syrk: Performs a symmetric rank-k update. Used by lauum. Also commented out use in gemm. No ruby use. No spec. External only.
 
-=== LAPACK
+### LAPACK (CLAPACK)
   * xGETRF, xGETRI, xGETRS, (xGESV) (Gaussian elimination)
   * xPOTRF, xPOTRI, xPOTRS, (xPOSV) (Cholesky factorization)
   * xLASWP, xLAUUM
+
 * LAPACK-less internal implementations (no LAPACK needed and working on non-BLAS dtypes):
   * xGETRF
   * xLASWP
   * xLAUUM (no LAPACK needed, but BLAS dtypes only)
-* LAPACK (non-ATLAS) access:
+
+### LAPACK (non-CLAPACK)
   * xGESVD, xGESDD (singular value decomposition)
   * xGEEV (eigenvalue decomposition of a asymmetric square matrices)

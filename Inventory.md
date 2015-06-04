@@ -32,7 +32,7 @@ External impl?
   * clapack_potrs: Solver for Cholesky-factored matrix. Used by clapack_posv. No spec. Looks like there is an internal implementation and the external one is only called for complex types.
   * clapck_posv: Implemented in ruby, combines potrf and potrs. No spec.
   * clapack_laswp: Swap rows (for us, actually swaps columns). Used by various internal LAPACK functions. NMatrix::Lapack.laswp, Nmatrix#laswp(!) (aka #permute_columns(!)). Spec for NMatrix::LAPACK::clapack_laswp and also for #permute_columns(!). Spec OK? External?
-xLAUUM
+  * clapack_lauum: 
 
 * LAPACK-less internal implementations (no LAPACK needed and working on non-BLAS dtypes):
   * xGETRF

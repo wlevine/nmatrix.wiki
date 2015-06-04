@@ -23,11 +23,13 @@ External impl?
   * cblas_syrk: Performs a symmetric rank-k update. Used by lauum. Also commented out use in gemm. No ruby use. No spec. External only.
 
 ### LAPACK (CLAPACK)
-  * clapack_getrf: Perform LU factorization. The comments are wrong for nm_clapack_getrf, but good in math/getrf.h. Ruby usage and documentation seems confused. Many users in ruby. NMatrix#getrf, #getrf!, #factorize_lu. Spec for clapack_getrf. No spec for #getrf. Spec for #factorize_lu. Internal implementation. Should call external implementation, but it looks like it only does for complex types (?).
+  * clapack_getrf: Perform LU factorization. The comments are wrong for nm_clapack_getrf, but good in math/getrf.h. Ruby usage and documentation seems confused. Many users in ruby. NMatrix#getrf, #getrf!, #factorize_lu. Spec for clapack_getrf. No spec for #getrf. Spec for #factorize_lu--missing part of the matrix it's supposed to test against (also not sure if it's correct). Internal implementation. Should call external implementation, but it looks like it only does for complex types (?).
   * clapack_getri: Compute inverse given LU factorization. When available used for #invert. Spec. External only.
   * clapack_getrs: Solver for LU factorized matrix. Used by clapack_gesv ruby method. Spec OK. It looks like we have an internal impl, though it's not listed in the docs. Again, it looks like external version is only called for complex types.
   * clapack_gesv: Implemented in ruby, combines getrs and getri to solve linear equations. Spec OK.
-  * xPOTRF, xPOTRI, xPOTRS, (xPOSV) (Cholesky factorization)
+  * clapack_potrf: Cholesky factorization of a symmetric (Hermitian) positive-definite matrix. NMatrix#potrf!, #potrf_upper!, #potrf_lower!, #factorize_cholesky. factorize_cholesky is confused. Spec for clapack_potrf--spec is bad, matrix should be symmetric. No spec for factorize_cholesky. External only.
+  * clapack_potri: Computes the inverse of a symmetric (Hermitian) positive-definite matrix, given Cholesky factorization. No users. No tests. External only.
+  * xPOTRS, (xPOSV) (Cholesky factorization)
   * xLASWP, xLAUUM
 
 * LAPACK-less internal implementations (no LAPACK needed and working on non-BLAS dtypes):

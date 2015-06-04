@@ -9,9 +9,10 @@ Uses?
   * cblas_rot: Given cos and sin of rotation angle, apply plane rotation to two vectors of length n representing n Cartesian points. Internal and external implementations. Spec. NMatrix::BLAS#rot
   * cblas_asum: sum of absolute values of entries of a vector. Internal and external. Spec only for float64?!. NMatrix::BLAS#asum, NMatrix#asum.
   * cblas_nrm2: calculates 2-norm (not norm squared!) of a vector. Internal and external. Spec only for float64. No spec for NMatrix#nrm2. NMatrix::BLAS#nrm2, NMatrix#nrm2. NMatrix#nrm2 doesn't work for single element vectors.
- * IxAMAX
-  * xSCAL
-  * Level 2 (matrix-vector operations): xGEMV
+  * cblas_imax: BLAS IxAMAX. Should be called cblas_amax. Documentation is wrong. Finds the index of the element with maximum absolute value. Internal and external. Spec doesn't test negative values. Used by other C functions. Not used by any ruby code?
+  * cblas_scal: Scale vector by scalar in place. Internal and external. Spec. Used in C code, not in Ruby.
+### Level 2 (matrix-vector operations)
+  * xGEMV
   * Level 3 (matrix-matrix): xGEMM, xTRSM, xTRMM, xHERK, xSYRK
 * LAPACK ATLAS access:
   * xGETRF, xGETRI, xGETRS, (xGESV) (Gaussian elimination)

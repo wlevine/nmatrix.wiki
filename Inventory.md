@@ -12,16 +12,17 @@ Uses?
   * cblas_imax: BLAS IxAMAX. Should be called cblas_amax. Documentation is wrong. Finds the index of the element with maximum absolute value. Internal and external. Spec doesn't test negative values. Used by other C functions. Not used by any ruby code?
   * cblas_scal: Scale vector by scalar in place. Internal and external. Spec. Used in C code, not in Ruby.
 
-### Level 2 (matrix-vector operations)
+### BLAS Level 2 (matrix-vector operations)
   * cblas_gemv: Matrix-vector multiplication. a*A*x + b*y, where a and b are scalars, A is a matrix, x and y are vectors. Internal and external. NMatrix::BLAS.gemv. Used for nmatrix matrix multiplication if application. Spec for NMatrix::BLAS.gemv float64 only, but it doesn't actually check anything!? Is it covered by multiplication specs?
 
-### Level 3 (matrix-matrix operations)
+### BLAS Level 3 (matrix-matrix operations)
   * cblas_gemm: Matrix-matrix multiplication. Internal and external. NMatrix::BLAS.gemm. Used for implementing matrix multiplication. Spec for NMatrix::BLAS.gemm.
-  * xTRSM
-  * xTRMM
-  * xHERK
-  * xSYRK
-* LAPACK ATLAS access:
+  * cblas_trsm: Solves a triangular matrix equation (https://software.intel.com/en-us/node/520783). Used by internal LAPACK functions. No use in ruby. Internal and external. Spec looks confused.
+  * cblas_trmm: Computes a matrix-matrix product where one input matrix is triangular. Used by internal LAUUM implementation (so we can use lauum if we have external BLAS, but no external LAPACK). No Ruby use. No spec. External implementation only.
+  * cblas_herk: Performs a Hermitian rank-k update, whatever that means. Only for complex types. Again, used by lauum. No ruby use. No spec. External only.
+  * cblas_syrk: Performs a symmetric rank-k update. Used by lauum. Also commented out use in gemm. No ruby use. No spec. External only.
+
+=== LAPACK
   * xGETRF, xGETRI, xGETRS, (xGESV) (Gaussian elimination)
   * xPOTRF, xPOTRI, xPOTRS, (xPOSV) (Cholesky factorization)
   * xLASWP, xLAUUM

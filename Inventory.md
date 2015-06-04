@@ -26,11 +26,13 @@ External impl?
   * clapack_getrf: Perform LU factorization. The comments are wrong for nm_clapack_getrf, but good in math/getrf.h. Ruby usage and documentation seems confused. Many users in ruby. NMatrix#getrf, #getrf!, #factorize_lu. Spec for clapack_getrf. No spec for #getrf. Spec for #factorize_lu--missing part of the matrix it's supposed to test against (also not sure if it's correct). Internal implementation. Should call external implementation, but it looks like it only does for complex types (?).
   * clapack_getri: Compute inverse given LU factorization. When available used for #invert. Spec. External only.
   * clapack_getrs: Solver for LU factorized matrix. Used by clapack_gesv ruby method. Spec OK. It looks like we have an internal impl, though it's not listed in the docs. Again, it looks like external version is only called for complex types.
-  * clapack_gesv: Implemented in ruby, combines getrs and getri to solve linear equations. Spec OK.
-  * clapack_potrf: Cholesky factorization of a symmetric (Hermitian) positive-definite matrix. NMatrix#potrf!, #potrf_upper!, #potrf_lower!, #factorize_cholesky. factorize_cholesky is confused. Spec for clapack_potrf--spec is bad, matrix should be symmetric. No spec for factorize_cholesky. External only.
+  * clapack_gesv: Implemented in ruby, combines getrs and getri to solve general linear equations. Spec OK.
+  * clapack_potrf: Cholesky factorization of a symmetric (Hermitian) positive-definite matrix. NMatrix#potrf!, #potrf_upper!, #potrf_lower!, #factorize_cholesky. factorize_cholesky is confused. Spec for clapack_potrf--spec is bad, matrix should be symmetric, pos-def. No spec for factorize_cholesky. External only.
   * clapack_potri: Computes the inverse of a symmetric (Hermitian) positive-definite matrix, given Cholesky factorization. No users. No tests. External only.
-  * xPOTRS, (xPOSV) (Cholesky factorization)
-  * xLASWP, xLAUUM
+  * clapack_potrs: Solver for Cholesky-factored matrix. Used by clapack_posv. No spec. Looks like there is an internal implementation and the external one is only called for complex types.
+  * clapck_posv: Implemented in ruby, combines potrf and potrs. No spec.
+  * clapack_laswp: Swap rows (for us, actually swaps columns). Used by various internal LAPACK functions. NMatrix::Lapack.laswp, Nmatrix#laswp(!) (aka #permute_columns(!)). Spec for NMatrix::LAPACK::clapack_laswp and also for #permute_columns(!). Spec OK? External?
+xLAUUM
 
 * LAPACK-less internal implementations (no LAPACK needed and working on non-BLAS dtypes):
   * xGETRF

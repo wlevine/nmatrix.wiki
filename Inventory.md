@@ -1,8 +1,8 @@
 What is it?
+Uses?
+Tests?
 Internal impl?
 External impl?
-Tests?
-Uses?
 
 ### BLAS level 1 (scalar, vector and vector-vector operations)
   * cblas_rotg: For Cartesian point (a,b): compute parameters of [Givens rotation](https://en.wikipedia.org/wiki/Givens_rotation) (though BLAS uses different sign convention: https://software.intel.com/en-us/node/520740). Internal implementation doesn't work for complex types (at least partially because it has a sqrt). CBLAS implementation (including complex) called if available. Need better spec for complex types. Exposed in NMatrix::BLAS#rotg.
@@ -23,7 +23,10 @@ Uses?
   * cblas_syrk: Performs a symmetric rank-k update. Used by lauum. Also commented out use in gemm. No ruby use. No spec. External only.
 
 ### LAPACK (CLAPACK)
-  * xGETRF, xGETRI, xGETRS, (xGESV) (Gaussian elimination)
+  * clapack_getrf: Perform LU factorization. The comments are wrong for nm_clapack_getrf, but good in math/getrf.h. Ruby usage and documentation seems confused. Many users in ruby. NMatrix#getrf, #getrf!, #factorize_lu. Spec for clapack_getrf. No spec for #getrf. Spec for #factorize_lu. Internal implementation. Should call external implementation, but it looks like it only does for complex types (?).
+  * clapack_getri: Compute inverse given LU factorization. When available used for #invert. Spec. External only.
+  * clapack_getrs: Solver for LU factorized matrix. Used by clapack_gesv ruby method. Spec OK. It looks like we have an internal impl, though it's not listed in the docs. Again, it looks like external version is only called for complex types.
+  * clapack_gesv: Implemented in ruby, combines getrs and getri to solve linear equations. Spec OK.
   * xPOTRF, xPOTRI, xPOTRS, (xPOSV) (Cholesky factorization)
   * xLASWP, xLAUUM
 

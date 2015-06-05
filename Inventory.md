@@ -31,13 +31,8 @@ External impl?
   * clapack_potri: Computes the inverse of a symmetric (Hermitian) positive-definite matrix, given Cholesky factorization. No users. No tests. External only.
   * clapack_potrs: Solver for Cholesky-factored matrix. Used by clapack_posv. No spec. Looks like there is an internal implementation and the external one is only called for complex types.
   * clapck_posv: Implemented in ruby, combines potrf and potrs. No spec.
-  * clapack_laswp: Swap rows (for us, actually swaps columns). Used by various internal LAPACK functions. NMatrix::Lapack.laswp, Nmatrix#laswp(!) (aka #permute_columns(!)). Spec for NMatrix::LAPACK::clapack_laswp and also for #permute_columns(!). Spec OK? It looks like we never call an external version.
-  * clapack_lauum: 
-
-* LAPACK-less internal implementations (no LAPACK needed and working on non-BLAS dtypes):
-  * xGETRF
-  * xLASWP
-  * xLAUUM (no LAPACK needed, but BLAS dtypes only)
+  * clapack_laswp: Swap rows (for us, actually swaps columns). Used by various internal LAPACK functions. NMatrix::Lapack.laswp, Nmatrix#laswp(!) (aka #permute_columns(!)). Spec for NMatrix::LAPACK::clapack_laswp and also for #permute_columns(!). Spec OK? (It's weird--it looks like it ignores the last element of piv, but maybe this is correct?) It looks like we never use an external version.
+  * clapack_lauum: Computes the product U*U^T or L^T*L for triangular matrices. No uses. No spec. Internal and external (but internal version will work only with external BLAS). Why do we have this?
 
 ### LAPACK (non-CLAPACK)
   * xGESVD, xGESDD (singular value decomposition)

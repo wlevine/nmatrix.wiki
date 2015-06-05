@@ -35,5 +35,5 @@ External impl?
   * clapack_lauum: Computes the product U\*U^T or L^T\*L for triangular matrices. No uses. No spec. Internal and external (but internal version will work only with external BLAS). Why do we have this?
 
 ### LAPACK (non-CLAPACK)
-  * xGESVD, xGESDD (singular value decomposition)
-  * xGEEV (eigenvalue decomposition of a asymmetric square matrices)
+  * lapack_gesvd, lapack_gesdd: Singular value decomposition. I wrote these specs, so I hope they're right. External only.
+  * lapack_geev: Compute eigenvalues and eigenvectors. NMatrix::LAPACK.geev. NMatrix::LAPACK.geev may actually do the right thing, but its output is in a baffling format. Spec seems very confused. External only.

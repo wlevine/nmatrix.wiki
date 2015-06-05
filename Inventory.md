@@ -27,7 +27,7 @@ External impl?
   * clapack_getri: Compute inverse given LU factorization. When available used for #invert. Spec. External only.
   * clapack_getrs: Solver for LU factorized matrix. Used by clapack_gesv ruby method. Spec OK. It looks like we have an internal impl, though it's not listed in the docs. Again, it looks like external version is only called for complex types.
   * clapack_gesv: Implemented in ruby, combines getrs and getri to solve general linear equations. Spec OK.
-  * clapack_potrf: Cholesky factorization of a symmetric (Hermitian) positive-definite matrix. NMatrix#potrf!, #potrf_upper!, #potrf_lower!, #factorize_cholesky. factorize_cholesky is confused. Spec for clapack_potrf--spec is bad, matrix should be symmetric, pos-def. No spec for factorize_cholesky. External only.
+  * clapack_potrf: Cholesky factorization of a symmetric (Hermitian) positive-definite matrix. NMatrix#potrf!, #potrf_upper!, #potrf_lower!, #factorize_cholesky. factorize_cholesky is confused. Spec for clapack_potrf--spec is confused, not technically wrong?, matrix should be symmetric, pos-def. No spec for factorize_cholesky. External only.
   * clapack_potri: Computes the inverse of a symmetric (Hermitian) positive-definite matrix, given Cholesky factorization. No users. No tests. External only.
   * clapack_potrs: Solver for Cholesky-factored matrix. Used by clapack_posv. No spec. Looks like there is an internal implementation and the external one is only called for complex types.
   * clapck_posv: Implemented in ruby, combines potrf and potrs. No spec.

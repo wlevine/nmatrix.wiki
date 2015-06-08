@@ -5,7 +5,7 @@ Internal impl?
 External impl?
 
 ### BLAS level 1 (scalar, vector and vector-vector operations)
-  * cblas_rotg: For Cartesian point (a,b): compute parameters of [Givens rotation](https://en.wikipedia.org/wiki/Givens_rotation) (though BLAS uses different sign convention: https://software.intel.com/en-us/node/520740). Internal implementation doesn't work for complex types (at least partially because it has a sqrt). CBLAS implementation (including complex) called if available. Need better spec for complex types. Exposed in NMatrix::BLAS#rotg.
+  * cblas_rotg: For Cartesian point (a,b): compute parameters of [Givens rotation](https://en.wikipedia.org/wiki/Givens_rotation) (though BLAS uses different sign convention than Wikipedia: https://software.intel.com/en-us/node/520740). Internal implementation doesn't work for complex types (at least partially because it has a sqrt). CBLAS implementation (including complex) called if available. Need better spec for complex types. Exposed in NMatrix::BLAS#rotg.
   * cblas_rot: Given cos and sin of rotation angle, apply plane rotation to two vectors of length n representing n Cartesian points. Internal and external implementations. Spec. NMatrix::BLAS#rot
   * cblas_asum: sum of absolute values of entries of a vector. Internal and external. Spec only for float64?!. NMatrix::BLAS#asum, NMatrix#asum.
   * cblas_nrm2: calculates 2-norm (not norm squared!) of a vector. Internal and external. Spec only for float64. No spec for NMatrix#nrm2. NMatrix::BLAS#nrm2, NMatrix#nrm2. NMatrix#nrm2 doesn't work for single element vectors.

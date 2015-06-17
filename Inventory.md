@@ -13,7 +13,7 @@ External impl?
   * cblas_scal: Scale vector by scalar in place. Internal and external. Spec. Used in C code, not in Ruby.
 
 ### BLAS Level 2 (matrix-vector operations)
-  * cblas_gemv: Matrix-vector multiplication. a\*A\*x + b\*y, where a and b are scalars, A is a matrix, x and y are vectors. Internal and external. NMatrix::BLAS.gemv. Used for nmatrix matrix multiplication if applicable. Spec for NMatrix::BLAS.gemv float64 only, but it doesn't actually check anything!? Is it covered by multiplication specs?
+  * cblas_gemv: Matrix-vector multiplication. a\*A\*x + b\*y, where a and b are scalars, A is a matrix, x and y are vectors. Internal and external. NMatrix::BLAS.gemv, but wrong I think. Used for nmatrix matrix multiplication if applicable. Spec for NMatrix::BLAS.gemv float64 only, but it doesn't actually check anything!? Is it covered by multiplication specs?
 
 ### BLAS Level 3 (matrix-matrix operations)
   * cblas_gemm: Matrix-matrix multiplication. Internal and external. NMatrix::BLAS.gemm. Used for implementing matrix multiplication. Spec for NMatrix::BLAS.gemm.

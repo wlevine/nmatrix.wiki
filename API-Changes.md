@@ -2,4 +2,4 @@ Remove `NMatrix#getrf`: This one doesn't make sense, because it's not really ana
 
 Remove `NMatrix#lu_decomposition!`: This is an alias for `#getrf!`, but the name seems too similar to `#factorize_lu` which is a different thing.
 
-Change `#getrf!`: The clapack_?getrf interface is strange and doesn't match the LAPACK spec. Make `#getrf!` match LAPACK rather than ATLAS CLAPACK.
+Change `#getrf!`: The clapack_?getrf interface is strange and doesn't match the LAPACK spec. Make `#getrf!` match LAPACK rather than ATLAS CLAPACK. All the callers were confused about this anyway, so I think it's OK to change.

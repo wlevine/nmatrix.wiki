@@ -5,3 +5,5 @@ Remove `NMatrix#lu_decomposition!`: This is an alias for `#getrf!`, but the name
 Change `#getrf!`: The clapack_?getrf interface is strange and doesn't match the LAPACK spec. Make `#getrf!` match LAPACK rather than ATLAS CLAPACK. All the callers were confused about this anyway, so I think it's OK to change. This has the downside that it has to do a transpose before and after calling clapack_getrf, which uses memory, but on the hand, all of the callers were already doing this anyway.
 
 Change `#factorize_cholesky`: The new version assumes that the matrix is symmetric and so only has to call `#potrf!` once. The old version called `#potrf!` twice, but still returned nonsense in the case that the matrix was non-symmetric.
+
+Remove `NMatrix::LAPACK.clapack_gesv`: This has the same behavior as `NMatrix#solve` and also the name was deceiving since it didn't actually call gesv.

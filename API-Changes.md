@@ -7,3 +7,5 @@ Change `#getrf!`: The clapack_?getrf interface is strange and doesn't match the 
 Change `#factorize_cholesky`: The new version assumes that the matrix is symmetric and so only has to call `#potrf!` once. The old version called `#potrf!` twice, but still returned nonsense in the case that the matrix was non-symmetric.
 
 Remove `NMatrix::LAPACK.clapack_gesv`: This has the same behavior as `NMatrix#solve` and also the name was deceiving since it didn't actually call gesv.
+
+Remove `NMatrix::LAPACK.clapack_posv`: Doesn't actually call C functions `clapack_?posv`. Arguments difficult to interpret. Replaced by `NMatrix::LAPACK.posv`.

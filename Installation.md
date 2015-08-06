@@ -2,7 +2,9 @@
 
 ### Ubuntu/Debian
 
-The process of installing the main nmatrix gem should be as simple as running `gem install nmatrix`. If you only want to install the main nmatrix gem you can ignore the rest of this section! However the nmatrix-atlas and nmatrix-lapacke extension gems depend on external libraries which you must install before installing the gems.
+The process of installing the main nmatrix gem should be as simple as running `gem install nmatrix`. If you only want to install the main nmatrix gem you can ignore the rest of this document!
+
+However the nmatrix-atlas and nmatrix-lapacke extension gems depend on external libraries which you must install before installing the gems.
 
 For nmatrix-atlas, you must install the ATLAS library. The easiest way to do this is to use the version in the repository:
 
@@ -23,7 +25,7 @@ This step prevents any other versions of LAPACK you might have installed from in
 
 nmatrix-lapacke is designed to work with any implementation of LAPACK and BLAS, rather than just working with ATLAS. If you limit yourself to packages in the repositories you have three choices: ATLAS (see above), the reference implementations of LAPACK and BLAS (`sudo apt-get install liblapack-dev`) and OpenBLAS (`sudo apt-get install libopenblas-dev`, doesn't work in Ubuntu <14.10). As above, you must use the `update-alternatives` command to select the correct variety of ATLAS and BLAS, before you attempt to install. The [`switch_lapack.rb` script](https://github.com/wlevine/nmatrix/blob/lapack_plugin/switch_lapack_ubuntu.rb) is designed to help with this (but has only been tested on Ubuntu 15.04).
 
-Which flavor of LAPACK should you use? The reference implementation will be the slowest, but it is most likely to be already installed on your system as many popular programs already depend on it (include GIMP). ATLAS and OpenBLAS will be faster, and even faster if you build them from source.
+Which flavor of LAPACK should you use? The reference implementation will be the slowest by far, but it is most likely to be already installed on your system as many other programs depend on it. ATLAS and OpenBLAS will be faster, and even faster if you build them from source. The OpenBLAS package in the repository (Ubuntu 15.04) is built with multi-threading enabled, while the ATLAS package is not, so this could make a big difference on multi-core machines.
 
 It also should be possible to build nmatrix-lapacke with the [Intel MKL](https://software.intel.com/en-us/intel-mkl) (non-free, not available in repositories), but this is not officially supported. [This might be helpful](https://github.com/wlevine/nmatrix/blob/lapack_plugin/ext/nmatrix_lapacke/extconf.rb#L178).
 

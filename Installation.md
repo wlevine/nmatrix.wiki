@@ -1,86 +1,29 @@
 ## Linux
 
-### Disable CPU throttling
+### Ubuntu/Debian
 
-It is necessary to disable CPU throttling to ensure the ATLAS installation goes smoothly. Most likely, you just need to disable any power saving feature. You can install `cpupower` (or similar) and:
+The process of installing the main nmatrix gem should be as simple as running `gem install nmatrix`. However the nmatrix-atlas and nmatrix-lapacke extension gems depend on external libraries which you must install before installing the gems.
 
-```bash
-cpupower frequency-set -g performance
+For nmatrix-atlas, you must install the ATLAS library. The easiest way to do this is to use the version in the repository:
+
+```
+sudo apt-get install atlas-base-dev
 ```
 
-Install it on Arch Linux via `sudo pacman -Su cpupower`.
+and then use the [update-alternatives command](https://wiki.debian.org/DebianScience/LinearAlgebraLibraries) to set it ATLAS as your default provider of `liblapack.so` and libblas.so` libraries:
 
-**Note**: We should add instructions for more distros, shouldn't we?
-
-### Ubuntu
-
-#### version 13.04 (raring) and NMatrix 0.0.9
-```bash
-sudo apt-get install libatlas-base-dev
-sudo apt-get --purge remove liblapack-dev liblapack3 liblapack3gf
-[sudo] gem install nmatrix
 ```
-#### version 12.04 (precise) with any NMatrix or version 13.04 (raring) and NMatrix < 0.0.9
-
-```bash
-sudo apt-get install libatlas-base-dev
-sudo apt-get --purge remove liblapack-dev liblapack3 liblapack3gf
-export CPLUS_INCLUDE_PATH=/usr/include/atlas
-export C_INCLUDE_PATH=/usr/include/atlas
-[sudo] gem install nmatrix
+update-alternatives --set liblapack.so.3 /usr/lib/atlas-base/atlas/liblapack.so.3
+update-alternatives --set liblapack.so /usr/lib/atlas-base/atlas/liblapack.so
+update-alternatives --set libblas.so.3 /usr/lib/atlas-base/atlas/libblas.so.3
+update-alternatives --set libblas.so /usr/lib/atlas-base/atlas/libblas.so
 ```
 
-The order here can make a difference if you have libraries that depend on liblapack installed (e.g. R or numpy).  We install the atlas packages first because they will typically satisfy the dependencies of these packages.  The environment variables are critical for compilation, but you only need them present during compilation.
+This step prevents any other versions of LAPACK you might have installed from interfering with ATLAS. (On older Ubuntu versions (12.04), you should replace `liblapack.so.3` with `liblapack.so.3gf` and `libblas.so.3` with `libblas.so.3gf`.) After this you should be good to build nmatrix-atlas (and also nmatrix-lapacke).
 
-If you are getting compile or runtime errors, you may want verify that you have no lapack libraries installed.  Just run the following command (may need to install aptitude "sudo apt-get install aptitude"):
+nmatrix-lapacke is designed to work with any implementation of LAPACK and BLAS, rather than just working with ATLAS. If you limit yourself to packages in the repositories you have three choices: ATLAS (see above), the reference implementations of LAPACK and BLAS (`sudo apt-get install liblapack-dev`) and OpenBLAS (`sudo apt-get install libopenblas-dev`, doesn't works in Ubuntu <14.10). As above, you must use the `update-alternatives` command to select the correct variety of ATLAS and BLAS, before you attempt to install. The [`switch_lapack.rb` script](https://github.com/wlevine/nmatrix/blob/lapack_plugin/switch_lapack_ubuntu.rb) is designed to help with this (but has only been tested on Ubuntu 15.04).
 
-```bash
-# this command should return *NOTHING*!  Uninstall any packages it may return
-aptitude search lapack | grep '^i'
-```
-
-Explanation: If you have the liblapack or liblapack-dev packages installed then your compilation (or runtime) will fail because Ubuntu gives preference to clapack.h or the associated .so from liblapack and it doesn't have all the functions necessary for nmatrix to function.  So, if you get an error related to  **clapack_dgetrf**, then it's probably because you still have liblapack installed (both the dev and binary need to be uninstalled)!
-
-##### Tuning your Blas/Lapack (optional)
-
-Follow [these instructions](http://sciruby.com/docs/installation/atlas.html).  Additional notes:
-
-* You should be **inside** the outputatlas directory when you run the big configure command.
-* 'make install' will fail, so you will need to manually copy over the lib files and make softlinks as directed in link.
-* Make sure to adjust your CPLUS_INCLUDE_PATH and C_INCLUDE_PATH accordingly for compilation of nmatrix.
-* Make sure you do not have liblapack deb packages installed, as discussed above.
-
-##### Compiling from source
-
-Assuming you have ATLAS installed (and no lapack packages) as shown above:
-
-```bash
-git clone https://github.com/SciRuby/nmatrix.git 
-# or "git clone git@github.com:SciRuby/nmatrix.git" if you have push privileges
-cd nmatrix
-gem install bundler  # if you don't already have it
-bundle install
-export CPLUS_INCLUDE_PATH=/usr/include/atlas  # or wherever your atlas .h files are
-export C_INCLUDE_PATH=/usr/include/atlas   # or wherever your atlas .h files are
-bundle exec rake compile  # 'clobber' or 'clean' also useful # expect lots of warnings
-bundle exec rake spec  # ... => 561 examples, 3 failures, 26 pending
-bundle exec ruby -I lib -S irb  # to play around interactively
-```
-
-_Validated on ruby 2.0.0-p195 and 1.9.3-p429, 2013-08-08 for nmatrix v0.0.5-37-g0651c75_
-
-##### Troubleshooting
-
-The above instructions *should* work without fail.  If they don't, [email me](https://github.com/jtprince) and I'll update them for the current Ubuntu version and current nmatrix.
-
-Advice that has been helpful in the past:
-* Some errors may be squelched by setting your locale: LANG="en_US" gem install nmatrix
-* If you have compile link head error, please check the libcblas.so, libatlas.so and cblas.h atlas.h file
-with apt-file tool:
-```bash
-apt-file search xxx.h
-```
-Then `ln -s` with proper path.
+It also should be possible to build nmatrix-lapacke with the [Intel MKL](https://software.intel.com/en-us/intel-mkl) (non-free, not available in repositories), but this is not officially supported. [This might be helpful](https://github.com/wlevine/nmatrix/blob/lapack_plugin/ext/nmatrix_lapacke/extconf.rb#L178).
 
 ### Archlinux
 

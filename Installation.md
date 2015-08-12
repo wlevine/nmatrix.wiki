@@ -42,9 +42,7 @@ The plugins `nmatrix-lapacke` and `nmatrix-atlas` can be built/installed/tested 
 
 ### Ubuntu/Debian
 
-The process of installing the main nmatrix gem should be as simple as running `gem install nmatrix`. If you only want to install the main nmatrix gem you can ignore the rest of this document!
-
-However the nmatrix-atlas and nmatrix-lapacke extension gems depend on external libraries which you must install before installing the gems.
+**If you only want to install the main `nmatrix` gem you can skip directly to the [standard installation procedure](#Standard installation procedure).** If you want to install the `nmatrix-atlas` and/or `nmatrix-lapacke` gems, continue reading. These gems depend on external libraries which you must install before installing the gems.
 
 For nmatrix-atlas, you must install the ATLAS library. The easiest way to do this is to use the version in the repository:
 
@@ -63,7 +61,7 @@ sudo update-alternatives --set libblas.so /usr/lib/atlas-base/atlas/libblas.so
 
 This step prevents any other versions of LAPACK you might have installed from interfering with ATLAS. (On older Ubuntu versions (12.04), you should replace `liblapack.so.3` with `liblapack.so.3gf` and `libblas.so.3` with `libblas.so.3gf`.) After this you should be able to build nmatrix-atlas (and also nmatrix-lapacke).
 
-nmatrix-lapacke is designed to work with any implementation of LAPACK and BLAS, rather than just working with ATLAS. If you limit yourself to packages in the repositories you have three choices: ATLAS (see above), the reference implementations of LAPACK and BLAS (`sudo apt-get install liblapack-dev`) and OpenBLAS (`sudo apt-get install libopenblas-dev`, doesn't work in Ubuntu <14.10). As above, you must use the `update-alternatives` command to select the correct variety of LAPACK and BLAS, before you attempt to install. The [`switch_lapack.rb` script](https://github.com/wlevine/nmatrix/blob/lapack_plugin/switch_lapack_ubuntu.rb) is designed to help with this (but has only been tested on Ubuntu 15.04).
+nmatrix-lapacke is designed to work with any implementation of LAPACK and BLAS, rather than just working with ATLAS. If you limit yourself to packages in the repositories you have three choices: ATLAS (see above), the reference implementations of LAPACK and BLAS (`sudo apt-get install liblapack-dev`) and OpenBLAS (`sudo apt-get install libopenblas-dev`, doesn't work in Ubuntu <14.10). As above, you must use the `update-alternatives` command to select the correct variety of LAPACK and BLAS, before you attempt to install. The [`switch_lapack_ubuntu.rb` script](https://github.com/wlevine/nmatrix/blob/lapack_plugin/switch_lapack_ubuntu.rb) is designed to help with this (but has only been tested on Ubuntu 15.04).
 
 Which flavor of LAPACK should you use? The reference implementation will be the slowest by far, but it is most likely to be already installed on your system as many other programs depend on it. ATLAS and OpenBLAS will be faster, and even faster if you build them from source. The OpenBLAS package in the repository (Ubuntu 15.04) is built with multi-threading enabled, while the ATLAS package is not, so this could make a big difference on multi-core machines.
 

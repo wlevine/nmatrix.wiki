@@ -98,6 +98,8 @@ OS X comes pre-installed with `liblapack.dylib` and `libblas.dylib`, so you shou
 
 ### Installing ATLAS
 
+Download XCode 5.1.1, https://developer.apple.com/downloads
+
 ### Possibly obsolete notes
 
 We want to include `cblas.h` but not `clapack.h`. Both are in `/System/Library/Frameworks/Accelerate.framework/Versions/Current/Frameworks/vecLib.framework/Versions/Current/Headers/`, so we can't just set `C_INCLUDE_PATH` and `CPLUS_INCLUDE_PATH`. Instead, create a symlink:

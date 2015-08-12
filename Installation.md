@@ -1,3 +1,43 @@
+## Standard installation procedure
+
+This section covers the standard installation procedure. The rest of the document contains operating system specific information about prerequisites that must be installed before the standard installation.
+
+To install the gem:
+
+```
+gem install nmatrix
+```
+
+The plugin gems `nmatrix-lapacke` and `nmatrix-atlas` can be installed similarly.
+
+For developers:
+
+First run:
+
+```
+git clone https://github.com/SciRuby/nmatrix.git
+cd nmatrix/
+gem install bundler
+bundle install
+bundle exec rake compile
+bundle exec rake spec
+```
+
+Then, if you want to try out the code without installing:
+
+```
+bundle exec rake pry
+```
+
+or if you want to install:
+
+```
+bundle exec rake install
+```
+
+The plugins `nmatrix-lapacke` and `nmatrix-atlas` can be built/installed/tested by running `rake` with the `nmatrix_plugins=X` option, e.g. `rake compile nmatrix_plugins=all`, `rake install nmatrix_plugins=atlas`, `rake clean nmatrix_plugins=atlas,lapacke`. Each of these commands apply to the `nmatrix` gem and any additional plugin gems specified. For example, `rake spec nmatrix_plugins=atlas` will test both the core `nmatrix` gem and the `nmatrix-atlas` gem.
+
+
 ## Linux
 
 ### Ubuntu/Debian
@@ -44,6 +84,28 @@ Or you can get the tarfile from [https://aur.archlinux.org/packages/atlas-lapack
 Installing `atlas-lapack` will require removing the packages `blas`, `cblas` and `lapack`, because they are integrated into `atlas-lapack`.
 
 ## Mac OS X
+
+You will need to install the [Command Line Tools](http://osxdaily.com/2014/02/12/install-command-line-tools-mac-os-x/) and [Homebrew](http://brew.sh/).
+
+The one tricky step is that you will need a recent version of gcc. One easy way to install this is thru [homebrew-versions](https://github.com/Homebrew/homebrew-versions) (nmatrix doesn't yet support gcc >5.0):
+
+```
+brew tap homebrew/versions
+brew install gcc48
+```
+
+gcc will now be available at `/usr/local/bin/gcc-4.8` and `/usr/local/bin/g++-4.8`. nmatrix will automatically detect these versions of gcc, so now you can proceed with the normal installation procedure:
+
+```
+gem install nmatrix
+```
+
+or if you are a developer:
+
+```
+gem install bundler
+bundle install
+
 
 **Note**: We should merge these tutorials into one. How much is really necessary? Is there something we can assume in order to simplify these steps?
 

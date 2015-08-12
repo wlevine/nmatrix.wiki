@@ -12,7 +12,7 @@ The plugin gems `nmatrix-lapacke` and `nmatrix-atlas` can be installed similarly
 
 For developers:
 
-First run:
+Run:
 
 ```
 git clone https://github.com/SciRuby/nmatrix.git
@@ -23,7 +23,7 @@ bundle exec rake compile
 bundle exec rake spec
 ```
 
-(For a parallel build you can run `MAKE='make -j4' bundle exec rake compile`.)Then, if you want to try out the code without installing:
+(For a parallel build you can run `MAKE='make -j4' bundle exec rake compile`.) Then, if you want to try out the code without installing:
 
 ```
 bundle exec rake pry

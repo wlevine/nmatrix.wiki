@@ -98,44 +98,18 @@ OS X comes pre-installed with `liblapack.dylib` and `libblas.dylib`, so you shou
 
 ### Installing ATLAS
 
-Download XCode 5.1.1, https://developer.apple.com/downloads
+The version of ATLAS provided by Apple doesn't include CLAPACK, which means that many useful features will be missing from the `nmatrix-atlas` gem. For this is reason it is recommended to use `nmatrix-lapacke` instead of `nmatrix-atlas`. However if you really want to use `nmatrix-atlas`, here is one way to set up ATLAS:
 
-### Possibly obsolete notes
+First you will need an older version of XCode (5.1.1 or lower), available for download [here](https://developer.apple.com/downloads). This is because newer version of XCode don't include ATLAS.
 
-We want to include `cblas.h` but not `clapack.h`. Both are in `/System/Library/Frameworks/Accelerate.framework/Versions/Current/Frameworks/vecLib.framework/Versions/Current/Headers/`, so we can't just set `C_INCLUDE_PATH` and `CPLUS_INCLUDE_PATH`. Instead, create a symlink:
+Then you will need to set up a few symlinks for the relevant files
 
-```sh
+```
 sudo ln -s /System/Library/Frameworks/Accelerate.framework/Versions/Current/Frameworks/vecLib.framework/Versions/Current/Headers/cblas.h /usr/include/cblas.h
-```
-
-If you receive an error similar to the following when trying to `require` the library:
-
-```
-$ irb
-> require 'nmatrix'
-LoadError: dlopen(...):
-Symbol not found: _clapack_cgetrf
-```
-
-Try to compile and install the gem with the option `--with-lapacklib`:
-
-```sh
-bundle exec rake clean
-bundle exec rake compile -- --with-lapacklib
-bundle exec rake spec
-bundle exec rake repackage
-gem install pkg/nmatrix-0.0.N.gem -- --with-lapacklib
-```
-
-See [#34](https://github.com/SciRuby/nmatrix/issues/34) if you have any issues.
-
-**IMPORTANT**: `libatlas.dylib` is present only in the Mac OSX SDK until version 10.8, not in 10.9+. Thus you might have to install XCode 5.1.1 if you have a newer model or if you updated XCode recently. After that, point your libatlas symlink to that other XCode installation.
-
-```sh
 ln -s /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.8.sdk/usr/lib/libatlas.dylib /usr/lib/libatlas.dylib
-ln -s /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libLAPACK.dylib /usr/lib/liblapack.dylib
-ln -s /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libLAPACK.dylib /usr/lib/libclapack.dylib
 ```
+
+After this it should be possible to build `nmatrix-atlas`
 
 ## Notes
 

@@ -42,7 +42,7 @@ The plugins `nmatrix-lapacke` and `nmatrix-atlas` can be built/installed/tested 
 
 ### Ubuntu/Debian
 
-**If you only want to install the main `nmatrix` gem you can skip directly to the [standard installation procedure](#Standard installation procedure).** If you want to install the `nmatrix-atlas` and/or `nmatrix-lapacke` gems, continue reading. These gems depend on external libraries which you must install before installing the gems.
+**If you only want to install the main `nmatrix` gem you can skip directly to the [standard installation procedure](#standard-installation-procedure).** If you want to install the `nmatrix-atlas` and/or `nmatrix-lapacke` gems, continue reading. These gems depend on external libraries which you must install before installing the gems.
 
 For nmatrix-atlas, you must install the ATLAS library. The easiest way to do this is to use the version in the repository:
 

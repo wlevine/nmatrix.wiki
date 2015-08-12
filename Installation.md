@@ -69,7 +69,7 @@ It also should be possible to build nmatrix-lapacke with the [Intel MKL](https:/
 
 ### Archlinux
 
-You should install the `atlas-lapack` package from AUR. If you use `yaourt`:
+If you want to install the `nmatrix-atlas` gem, you should install the `atlas-lapack` package from AUR. If you use `yaourt`:
 
 ```bash
 yaourt atlas-lapack
